@@ -1,0 +1,81 @@
+# Verification report — Defender AWS source snapshot
+
+Date: 2026-12-01. Purpose: share and review source code on GitHub.
+
+## Result
+
+The base project archive was adapted to Amazon Bedrock, with local safety controls retained.
+The final source contains no container build, compute deployment or deployment workflow.
+It has not been deployed to AWS, published to GitHub or committed to Git. The original local
+project's 51 files (excluding the isolated AWS directory) match their pre-edit SHA-256
+manifest. The source archive also remains unchanged.
+
+## Tests actually executed
+
+Final suite: Ubuntu WSL, Python 3.12.3, boto3/botocore 1.44.17. All 24 unit tests and all
+seven integration/laboratory scripts passed. No tests were skipped in the final Linux run.
+Raw results are in `validation-results.json` beside this report.
+
+| Check | Result | Evidence and scope |
+| --- | --- | --- |
+| Unit tests | 24 passed | Bedrock SDK contract, minimization, limits, JSON/stop reasons, optional guardrail settings, denied/throttled/timeout errors, RAG and authorization validation |
+| Database laboratory | Passed | Persistence, concurrent deduplication, endpoint binding, incidents, backup and reopen |
+| Endpoint laboratory | Passed | Synthetic macOS/Apple MDM/Android reports, schema/coverage limits and identity handling; no real MDM deployment |
+| Responder laboratory | Passed | Deterministic triggering, cases, synthetic order files, model failure, cooldown and synthetic results; no executor |
+| Notification laboratory | Passed | Local output plus localhost TLS server, delivery failure handling and configured CA enforcement; no message sent to a person |
+| Console laboratory | Passed | Authentication, roles and incident operations against a temporary store |
+| Packaging laboratory | Passed | Byte-reproducible source package, ephemeral signing key, signature verification and tamper rejection |
+| Bedrock end-to-end laboratory | Passed | Synthetic event -> SQLite -> responder -> real analyzer and SDK stub -> persisted assessment/case; no containment order on critical risk by default |
+| Python syntax | Passed | All 29 Python source files parsed successfully |
+| IAM template | Passed | Local cfn-lint 1.61.0 validation; template contains an IAM managed policy only |
+| GitHub workflow | Prepared | Structure checked; offline tests and lint only, read-only repository permission; not executed on GitHub |
+
+The hard-deadline test deliberately stalls credential resolution and verifies that the CLI
+returns failure within its bound. SDK tests use synthetic credentials and botocore Stubber;
+they do not invoke a hosted model. Signature tests use temporary keys and do not authorize
+or execute a network block. Existing privileged sensor/containment laboratories were not run.
+
+One inherited responder test assumed the first sorted random incident ID corresponded to
+a particular duration. It was corrected to match the order by incident ID and validate both
+durations. An earlier environment attempt lacked persistent Linux dependencies, and another
+timed out while loading dependencies through the Windows mount. The final run used Linux-local
+copies of the same pinned runtime packages; the complete final suite passed. No production
+permissions or duration limits were weakened to make the tests pass.
+
+## Residual references and sensitive artifacts
+
+The retired provider's runtime, configuration and documentation references were removed.
+No retired-provider reference remains in application code or configuration. The unchanged
+public knowledge seed contains seven NVD CVE records about the former inference library;
+they are retained as vulnerability data, not active integration. The scanner explicitly
+reports this exception and accepts it only at the exact source database SHA-256.
+
+The distributable scanner found no obsolete configuration, private history/configuration
+artifacts, or matches for its supported common credential/private-key patterns. This is a
+bounded scan, not a guarantee against every possible secret format. No account credentials,
+operational event databases, private keys, user profiles or private history were added.
+The `synthetic` credential strings in tests are inert SDK fixture values.
+
+## Scope limits and remaining evidence
+
+- No live Bedrock request, model-quality evaluation, AWS IAM application or AWS deployment
+  was performed. These are outside this source-sharing delivery. No AWS credentials were
+  configured in this session; live capability must not be claimed from offline results.
+- CI is included as source but has not run on GitHub because the snapshot was not published.
+- No physical station, live customer endpoint/MDM, production sensor or real containment was
+  commissioned. The unchanged local executors still require separate signed authorization.
+- The public RAG database is historical, not a freshly synchronized vulnerability feed.
+- The IAM template is reproducible reference configuration, not a complete hosted service.
+
+There is no remaining blocker to handing over this verified source snapshot. Future claims
+of live AWS operation would require separately recorded account-level and model evidence.
+
+## Provenance and delivery
+
+Base source archive: `Defender.zip`. SHA-256:
+`93269ea78336fab04015cc78e041d8ba702083fe732c788bf2a4b7c3e93a793a`.
+No different local repository was substituted as the source.
+
+The local delivery is the isolated `Defender\AWS` directory. A matching ZIP and SHA-256
+manifest are provided. No commits, history rewrites or GitHub publication were performed.
+See `CONTRIBUTIONS.md` for the complete contribution record.

@@ -1,0 +1,44 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Reference IAM policy for Defender Bedrock access. Creates no compute or running service.
+Parameters:
+  ModelResourceArns:
+    Type: CommaDelimitedList
+    Description: Exact approved model/profile ARNs, including destination models for cross-region profiles.
+    AllowedPattern: 'arn:aws[a-z-]*:bedrock:[a-z0-9-]+:[0-9]{0,12}:(foundation-model|inference-profile|application-inference-profile)/[A-Za-z0-9._:/-]+'
+  ExistingRoleName:
+    Type: String
+    Default: ''
+    Description: Optional existing workload role to attach the policy to. Empty creates an unattached policy.
+    AllowedPattern: '(^$|[A-Za-z0-9_+=,.@-]{1,64})'
+  GuardrailArn:
+    Type: String
+    Default: ''
+    Description: Optional approved Bedrock guardrail; use its published version in application configuration.
+    AllowedPattern: '(^$|arn:aws[a-z-]*:bedrock:[a-z0-9-]+:[0-9]{12}:guardrail/[a-z0-9]+)'
+Conditions:
+  HasRole: !Not [!Equals [!Ref ExistingRoleName, '']]
+  HasGuardrail: !Not [!Equals [!Ref GuardrailArn, '']]
+Resources:
+  AnalysisPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      Description: Invoke only approved Bedrock resources; no infrastructure or containment permissions.
+      Roles: !If [HasRole, [!Ref ExistingRoleName], !Ref 'AWS::NoValue']
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: bedrock:InvokeModel
+            Resource: !Ref ModelResourceArns
+          - Effect: Allow
+            Action: bedrock:InvokeModel
+            Resource: !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:project/default'
+          - !If
+            - HasGuardrail
+            - Effect: Allow
+              Action: bedrock:ApplyGuardrail
+              Resource: !Ref GuardrailArn
+            - !Ref AWS::NoValue
+Outputs:
+  AnalysisPolicyArn:
+    Value: !Ref AnalysisPolicy

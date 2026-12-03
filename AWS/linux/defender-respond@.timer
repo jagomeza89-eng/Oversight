@@ -1,0 +1,12 @@
+
+[Unit]
+Description=Defender autonomous response schedule
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+RandomizedDelaySec=5s
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target

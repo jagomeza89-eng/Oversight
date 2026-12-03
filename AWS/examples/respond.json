@@ -1,0 +1,19 @@
+{
+  "station_label": "Synthetic demonstration",
+  "channel": "stdout",
+  "analysis": {
+    "region": "us-east-1",
+    "model": "REPLACE_WITH_APPROVED_MODEL_ID",
+    "timeout": 40,
+    "contain_on_risk": []
+  },
+  "playbooks": [
+    {
+      "name": "network-review",
+      "kinds": ["network_alert"],
+      "action": "case",
+      "window_seconds": 600,
+      "cooldown_seconds": 3600
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+
+[Unit]
+Description=Defender automatic containment order watcher
+
+[Path]
+DirectoryNotEmpty=/var/lib/defender-containment/orders
+Unit=defender-contain.service
+
+[Install]
+WantedBy=multi-user.target

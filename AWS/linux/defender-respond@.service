@@ -1,0 +1,30 @@
+
+[Unit]
+Description=Defender autonomous response engine
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=%i
+ExecStart=/usr/bin/python3 -B /usr/local/lib/defender-respond/defender-respond.py run
+SuccessExitStatus=0 2
+TimeoutStartSec=180s
+SyslogIdentifier=defender-respond
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=-/var/lib/defender -/var/lib/defender-containment/orders
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+UMask=0077
+TasksMax=32
+MemoryMax=512M

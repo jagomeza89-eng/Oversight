@@ -1,0 +1,2 @@
+-r requirements.in
+cfn-lint==1.61.0

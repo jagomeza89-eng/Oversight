@@ -1,0 +1,29 @@
+{
+  "source_zip_sha256": "93269ea78336fab04015cc78e041d8ba702083fe732c788bf2a4b7c3e93a793a",
+  "original_files_verified_unchanged": 51,
+  "changed_inherited_files": [
+    "CONECTIVIDAD.md",
+    "DATOS_Y_RAG.md",
+    "ENDPOINTS.md",
+    "OPERACION.md",
+    "README.md",
+    "RESILIENCIA.md",
+    "cloud/defender_analysis.py",
+    "linux/defender-respond.py",
+    "linux/install.sh",
+    "tests/lab-respond.py",
+    "tools/defender-package.py"
+  ],
+  "removed_obsolete_files": [
+    "cloud/Caddyfile",
+    "cloud/defender_relay.py",
+    "cloud/run-model.sh",
+    "tests/lab-cloud.py"
+  ],
+  "preserved_public_knowledge_sha256": "1dba4e2018b4c9873e63b2a10ed72bc86186d6b97b90ac55a925e539eca392d3",
+  "commits_created": 0,
+  "git_history_included": false,
+  "aws_deployed": false,
+  "github_published": false,
+  "real_containment_executed": false
+}

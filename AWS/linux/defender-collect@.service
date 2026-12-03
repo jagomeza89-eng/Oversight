@@ -1,0 +1,31 @@
+
+[Unit]
+Description=Defender journal collection into the local event store
+After=network.target
+
+[Service]
+Type=oneshot
+User=%i
+SupplementaryGroups=systemd-journal
+ExecStart=-/usr/bin/python3 -B /usr/local/lib/defender-store/defender-store.py collect --source suricata
+ExecStart=-/usr/bin/python3 -B /usr/local/lib/defender-store/defender-store.py collect --source arp
+TimeoutStartSec=120s
+SyslogIdentifier=defender-collect
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=-/var/lib/defender
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX
+UMask=0077
+TasksMax=16
+MemoryMax=256M

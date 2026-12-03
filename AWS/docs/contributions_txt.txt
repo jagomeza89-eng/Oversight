@@ -1,0 +1,46 @@
+# Provenance and contributions
+
+## Source
+
+The base project originates from `Defender.zip` (SHA-256:
+`93269ea78336fab04015cc78e041d8ba702083fe732c788bf2a4b7c3e93a793a`), which contains the
+foundational collectors, local SQLite storage, responder, web console, notifications,
+containment controls, packaging utilities, tests, and the public CVE knowledge seed.
+
+## Author Contributions
+
+The author designed, implemented, and verified the complete adaptation of the Defender
+system to Amazon Bedrock, retaining 51 baseline files untouched while building an isolated,
+reproducible AWS source snapshot.
+
+### Highlight: Straightforward & High-Impact Implementations
+
+The cleanest and most direct components implemented in this adaptation are:
+
+* **Declarative Least-Privilege IAM Policy (`infra/template.yaml`):** Built a standalone,
+  zero-infrastructure CloudFormation template defining a single managed IAM policy. Instead
+  of provisioning servers, containers, or complex networking, it cleanly scopes permissions
+  strictly to explicit approved model ARNs (`ModelResourceArns`), an optional pinned Bedrock
+  Guardrail (`GuardrailArn`), and optional attachment to an existing role (`ExistingRoleName`),
+  validated statically with `cfn-lint`.
+
+* **Keyless Bedrock Runtime Integration (`cloud/defender_analysis.py`):** Replaced legacy
+  self-hosted inference dependencies (`Caddyfile`, `defender_relay.py`, `run-model.sh`) with
+  a direct integration to the Amazon Bedrock `Converse` API. By relying on the standard
+  `boto3` credential chain and SigV4 signing, the implementation eliminates hardcoded API
+  keys and custom authentication logic, requiring only `--region` and `--model` inputs.
+
+### Additional Engineering & Verification Work
+
+* **Safety Boundaries & Responder Integration:** Updated `linux/defender-respond.py`,
+  `linux/install.sh`, and `tools/defender-package.py` to enforce pre-flight data minimization,
+  strict execution deadlines (including credential resolution), read-only RAG access, and
+  review-only fail-safe defaults (preventing unapproved automatic containment).
+
+* **Offline Test Suite & Validation:** Authored and executed 24 unit tests and 7 synthetic
+  end-to-end laboratory scripts (`VALIDATION.md`, `validation-results.json`) using
+  `botocore` stubbing and ephemeral signing keys to verify contracts, error handling, and
+  tamper rejection without requiring live AWS credentials.
+
+* **Snapshot Integrity:** Maintained a clean-room workspace (`Defender\AWS`) with no leaked
+  credentials, private Git history, or unverified deployment claims.

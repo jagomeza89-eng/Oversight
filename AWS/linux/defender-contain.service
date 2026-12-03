@@ -1,0 +1,28 @@
+
+[Unit]
+Description=Defender automatic containment executor
+StartLimitIntervalSec=60s
+StartLimitBurst=5
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B /usr/local/lib/defender-containment/defender-vpn-containment.py auto-consume
+TimeoutStartSec=60s
+SyslogIdentifier=defender-contain
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_NET_ADMIN
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=-/var/lib/defender-containment -/etc/defender-containment
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+UMask=0077
+TasksMax=16
+MemoryMax=128M

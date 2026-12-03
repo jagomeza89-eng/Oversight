@@ -1,0 +1,15 @@
+{
+  "events": [
+    {
+      "kind": "network_alert",
+      "details": {
+        "signature_id": 1999101,
+        "severity": 2,
+        "transport": "TCP",
+        "src_ip": "192.0.2.10",
+        "dest_ip": "192.0.2.20",
+        "dest_port": 443
+      }
+    }
+  ]
+}

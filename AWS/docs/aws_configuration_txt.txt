@@ -1,0 +1,51 @@
+# AWS configuration reference for source review
+
+The integration uses the Bedrock Runtime Converse API. `cloud/defender_analysis.py` constructs
+a boto3 session without access keys and signs requests with SigV4. IAM roles, SSO profiles,
+web identity or an approved credential process are resolved by the normal SDK credential
+chain. This repository contains no credentials and requires none for offline tests.
+
+## Application inputs
+
+Select an approved region and model/profile with Converse system-prompt support and compatible
+inference settings. The CLI uses `--region`, `--model`, optional `--timeout`, and paired
+`--guardrail-id` / `--guardrail-version`. The equivalent responder fields are illustrated in
+`examples/respond.json`. Its placeholder model ID must be replaced before any live request.
+The example's action is case creation, its containment-risk list is empty and it has no
+containment order directory.
+
+The SDK uses the regional AWS HTTPS endpoint with certificate verification. It ignores
+custom endpoint URL overrides. No inference API key or custom authentication implementation
+is embedded in the application. On-premises services need a renewable credential provider;
+see `CONECTIVIDAD.md` for the existing systemd home-directory restriction.
+
+## IAM as code
+
+`infra/template.yaml` defines one reusable managed IAM policy. It contains no servers,
+containers, clusters, storage buckets, scheduled jobs or running services. It is provided
+for code review and reproducibility; it has not been applied to an AWS account.
+
+- `ModelResourceArns` takes exact approved model/profile ARNs without wildcards. Cross-region
+  profiles require the relevant profile and backing model ARNs in their destination regions.
+- Invocation also covers the account's default Bedrock project under the current API contract.
+- `GuardrailArn` optionally grants application of one approved guardrail. Its published
+  numbered version is set in application configuration, not created by this policy.
+- `ExistingRoleName` optionally attaches the policy to a separately approved existing role.
+  Leaving it empty defines an unattached policy and does not modify a role's trust policy.
+
+The policy grants no resource provisioning, firewall administration or containment access.
+No automatic apply script or deployment workflow is included. Static validation is available
+with `cfn-lint infra/template.yaml`; it is not an account-level permission evaluation.
+
+## Evidence still needed for a future live demonstration
+
+An authorized account and region, exact model entitlement and ARN selection, organizational
+policy compatibility, a valid temporary identity and a synthetic live inference result would
+be needed. Successful offline tests establish the API contract, data minimization and failure
+handling; they do not establish model quality, AWS runtime availability or production readiness.
+
+Official references:
+
+- [Bedrock Converse](https://docs.aws.amazon.com/boto3/latest/reference/services/bedrock-runtime/client/converse.html)
+- [Boto3 credentials](https://docs.aws.amazon.com/boto3/latest/guide/credentials.html)
+- [Inference profile use](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-use.html)

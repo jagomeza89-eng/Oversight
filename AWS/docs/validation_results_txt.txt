@@ -1,0 +1,85 @@
+{
+  "synthetic": true,
+  "real_containment_executed": false,
+  "results": [
+    {
+      "command": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "duration_seconds": 7.77,
+      "stdout": "",
+      "stderr": "test_arp_windows_and_suricata_minimization (test_bedrock.ContractTests.test_arp_windows_and_suricata_minimization) ... ok\ntest_cli_rejects_missing_settings_without_secret_output (test_bedrock.ContractTests.test_cli_rejects_missing_settings_without_secret_output) ... ok\ntest_duplicate_json_rejected (test_bedrock.ContractTests.test_duplicate_json_rejected) ... ok\ntest_hard_deadline_covers_credential_resolution (test_bedrock.ContractTests.test_hard_deadline_covers_credential_resolution) ... ok\ntest_input_and_event_limits (test_bedrock.ContractTests.test_input_and_event_limits) ... ok\ntest_invalid_settings (test_bedrock.ContractTests.test_invalid_settings) ... ok\ntest_minimization (test_bedrock.ContractTests.test_minimization) ... ok\ntest_output_limit (test_bedrock.ContractTests.test_output_limit) ... ok\ntest_rag_citation_gate_including_no_context (test_bedrock.ContractTests.test_rag_citation_gate_including_no_context) ... ok\ntest_reject_nonterminal_responses (test_bedrock.ContractTests.test_reject_nonterminal_responses) ... ok\ntest_schema_rejects_unsafe_or_invalid_content (test_bedrock.ContractTests.test_schema_rejects_unsafe_or_invalid_content) ... ok\ntest_sdk_contract_and_default_credential_chain (test_bedrock.ContractTests.test_sdk_contract_and_default_credential_chain) ... ok\ntest_sdk_errors_are_not_treated_as_analysis (test_bedrock.ContractTests.test_sdk_errors_are_not_treated_as_analysis) ... ok\ntest_seed_rag_read_only (test_bedrock.ContractTests.test_seed_rag_read_only) ... ok\ntest_tool_block_rejected (test_bedrock.ContractTests.test_tool_block_rejected) ... ok\ntest_valid_response (test_bedrock.ContractTests.test_valid_response) ... ok\ntest_default_is_review_only_and_command_uses_bedrock (test_bedrock.ResponderTests.test_default_is_review_only_and_command_uses_bedrock) ... ok\ntest_unavailable_analysis_has_no_verdict (test_bedrock.ResponderTests.test_unavailable_analysis_has_no_verdict) ... ok\ntest_unknown_configuration_is_rejected (test_bedrock.ResponderTests.test_unknown_configuration_is_rejected) ... ok\ntest_daily_quota_persists (test_containment_guards.AuthorizationTests.test_daily_quota_persists) ... ok\ntest_duration_limits (test_containment_guards.AuthorizationTests.test_duration_limits) ... ok\ntest_expired_or_wrong_target_authorization (test_containment_guards.AuthorizationTests.test_expired_or_wrong_target_authorization) ... ok\ntest_real_signature_and_tamper_rejection_without_network (test_containment_guards.AuthorizationTests.test_real_signature_and_tamper_rejection_without_network) ... ok\ntest_standing_authorization_limits (test_containment_guards.AuthorizationTests.test_standing_authorization_limits) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 4.392s\n\nOK\n"
+    },
+    {
+      "command": [
+        "tests/lab-database.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 10.76,
+      "stdout": "OK: SQLite persistente, evidencia minima, deduplicacion concurrente, incidentes, respaldo y reapertura.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "tests/lab-endpoints.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 8.64,
+      "stdout": "OK: macOS, Apple MDM, Android Enterprise, limites, minimizacion, SQLite, identidades y reenvios.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "tests/lab-respond.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 7.19,
+      "stdout": "OK: disparo determinista, caso automatico, orden de contencion, veredicto IA, enfriamiento y resultados.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "tests/lab-notify.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 16.1,
+      "stdout": "OK: digesto minimizado, deduplicacion, limites, atrasos, baseline y bitacora en canal local.\nOK: WhatsApp con TLS verificado, plantilla, reintento tras fallo y rechazo de endpoint sin CA explicita.\nOK: avisos de Defender verificados con el almacen local y un canal WhatsApp de laboratorio.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "tests/lab-console.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 5.37,
+      "stdout": "OK: consola con autenticacion por token, roles, vistas y gestion de incidentes contra el almacen real.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "tests/lab-package.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 16.1,
+      "stdout": "OK: paquete reproducible, firma verificada, rechazo de firmante ajeno y de contenido alterado.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "tests/lab-bedrock-e2e.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 10.48,
+      "stdout": "OK: synthetic Bedrock end-to-end, minimization, persisted analysis, cooldown and fail-safe case creation; no containment.\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+
+[Unit]
+Description=Defender notification schedule
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=2min
+RandomizedDelaySec=20s
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target
